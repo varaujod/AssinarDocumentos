@@ -34,3 +34,39 @@ def gerarChaves():
         )
 
     print("Chaves pública e privada criadas com sucesso!!! :)")
+
+
+def assinarDocumento(caminhoDoc, caminhoSig): 
+    if not os.path.exists(arqChavePublica):
+        print(f"Erro: '{arqChavePublica}' não foi encontrada :/ (tente executar 'gerar-chaves' primeiro, vai que dá certo! :) ")
+        sys.exit(1)
+
+    if not os.path.exists(caminhoDoc):
+        print(f"Erro: Documento '{caminhoDoc}' não encontrado :/")
+        sys.exit(1)
+
+    with open(arqChavePrivada, "rb") as f:
+        privateKey = serialization.load_pem_private_key(f.read(), password=None)
+
+    with open(caminhoDoc, "rb") as f:
+        conteudo = f.read()
+
+    assinatura = privateKey.sign(
+        conteudo,
+        padding.PSS(
+            mgf = padding.MGF1(hashes.SHA256()),
+            saltLength = padding.PSS.MAX_LENGTH,
+        ),
+        hashes.SHA256(),
+    )
+
+    with open(caminhoSig, "wb") as f:
+        f.write(assinatura)
+
+    print(f"Assinatura gerada com sucesso para {caminhoDoc}: {caminhoSig} :)")
+
+
+
+
+
+    
