@@ -65,7 +65,30 @@ def assinarDocumento(caminhoDoc, caminhoSig):
 
     print(f"Assinatura gerada com sucesso para {caminhoDoc}: {caminhoSig} :)")
 
+def main():
+    if len(sys.argv) < 2:
+        print("Uso:")
+        print("python main.py gerar-chaves")
+        print("python main.py assinar <documento.txt> <assinatura.sig>")
+        print("python main.py verificar <documento.txt> <assinatura.sig>")
+        sys.exit(1)
 
+    comando = sys.argv[1].lower()
+
+    if comando == "gerar-chaves":
+        gerarChaves()
+    elif comando == "assinar":
+        if len(sys.argv) != 4:
+            print("Erro: Informe o documento e o arquivo de saída da assinatura.")
+            print("Exemplo: python assinador.py assinar documento.txt assinatura.sig")
+            sys.exit(1)
+        assinarDocumento(sys.argv[2], sys.argv[3])
+    else:
+        print(f"Comando desconhecido: '{comando}'")
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
 
 
 
